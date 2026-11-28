@@ -2,7 +2,7 @@
 
 import Input from "@/components/Input"
 import { useAppSelector } from "@/lib/hook"
-import { submitStep3 } from "@/lib/reducer/formCreate"
+import { setCurrentStep, submitStep3 } from "@/lib/reducer/formCreate"
 import { step3Schema, TStep3Schema } from "@/schema/formCreate"
 import { yupResolver } from "@hookform/resolvers/yup"
 import { useForm } from "react-hook-form"
