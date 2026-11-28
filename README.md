@@ -1,5 +1,26 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Technical Rationale & Architecture Questions
+
+1. **Race Condition Handling**: How did you handle potential race conditions when a user types rapidly into the search input while asynchronous API requests are in flight?
+
+>Dengan Menerapkan debounce seharusnya sudah cukup untuk menjaga terjadi multiple call API karena API yang terpanggil adalah yang terakhir saja. Ada Opsi untuk menambahkan disabled saat API sudah terpanggil tetapi itu dapat merusak user experience
+
+2. **State Distribution Boundaries**: What was your architectural reasoning for separating state between Redux Toolkit, API Cache, and React Hook Form?
+
+> Untuk case list saya menggunakan RTK Query dikarenakan sudah ada cache dan handling loading dan errornya. dan `filter` sebagai params list saya simpan di RTK agar memudahkan setting filter dari component mana saja tanpa perlu setup props drilling. 
+
+>Untuk di penerapan form create saya menggunakan react-hook-form untuk handling di formnya, seperti handle error per field dan sebagainya, lalu untuk data yang sudah di validasi dari react-hook-form akan di simpan ke RTK persist, agar saat user ingin melanjutkan. dan data dari RTK dijadikan default value untuk react-hook-form.
+
+3. **Re-render Optimization**: What specific techniques or React patterns did you apply to prevent unnecessary re-renders in the dynamic SKU variations field array (useFieldArray)?
+
+> Dengan cara set mode ke `onBlur`, jadi tidak ada re-render per ketikan, dan set `key` component per item dengan `field.id`. jadi seharusnya re-render terjadi jika user keluar dari focus input dan saat user tekan button "ADD"
+
+4. Resilience Strategy: How did you implement state rollback for optimistic updates when API calls fail?
+
+> Dengan cara membuat draft perubahan terlebih dahulu setelah itu menunggu response API dengan try catch dengan `queryFulfilled`, jika terjadi kegagalan maka akan masuk ke catch dan mengembalikan value kembali dengan `undo()`
+
+
 ## Getting Started
 
 First, run the development server:
