@@ -1,5 +1,18 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Docs
+1. Search URL Sync
+![Search URL Sync](docs/search-url-sync.gif)
+
+2. Optimistic Update
+![Optimistic Update](docs/optimistic-update.gif)
+
+3. Array Validation
+![Array Validation](docs/array-validation.gif)
+
+4. fragile-condition
+![fragile-condition](docs/fragile-condition.gif)
+
 ## Technical Rationale & Architecture Questions
 
 1. **Race Condition Handling**: How did you handle potential race conditions when a user types rapidly into the search input while asynchronous API requests are in flight?
